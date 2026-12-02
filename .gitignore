@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+build/
+*.exe
+*.bin
+crocmesh/bin/
+
+# Test & coverage outputs
+coverage/
+playwright-report/
+test-results/
+
+# Local environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,101 @@
+name: CrocMesh CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crocmesh-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  crocmesh:
+    name: CrocMesh Go & Web
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: crocmesh/go.mod
+          cache-dependency-path: crocmesh/go.sum
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: crocmesh/web/package-lock.json
+
+      - name: Test CrocMesh Go
+        working-directory: crocmesh
+        run: go test -race -v ./...
+
+      - name: Build CrocMesh Go binary
+        working-directory: crocmesh
+        run: go build ./cmd/crocmesh-web
+
+      - name: Install CrocMesh Web dependencies
+        run: npm --prefix crocmesh/web ci
+
+      - name: Typecheck, test, and build CrocMesh Web
+        run: |
+          npm --prefix crocmesh/web run typecheck
+          npm --prefix crocmesh/web test
+          npm --prefix crocmesh/web run build
+
+      - name: Run CrocMesh multi-peer E2E suite (TASK-108)
+        run: node crocmesh/scripts/e2e-multi-peer.mjs
+
+      - name: Run CrocMesh Swarm 1->3/5/10 benchmark & fault injection (TASK-406)
+        run: node crocmesh/scripts/benchmark-swarm-sim.mjs
+
+  upstream-croc-baseline:
+    name: Upstream Croc Go, Web & E2E Interop (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: croc/go.mod
+          cache-dependency-path: croc/go.sum
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: croc/web/package-lock.json
+
+      - name: Run upstream Croc Go tests
+        working-directory: croc
+        run: go test ./...
+
+      - name: Install upstream Croc Web dependencies
+        run: npm --prefix croc/web ci
+
+      - name: Typecheck, unit test (incl. native-interop), and build Croc Web
+        run: |
+          npm --prefix croc/web run typecheck
+          npm --prefix croc/web test
+          npm --prefix croc/web run build
+
+      - name: Install Playwright Chromium
+        working-directory: croc/web
+        run: npx playwright install --with-deps chromium
+
+      - name: Run CLI<->Web and Web<->Web Playwright interop E2E
+        working-directory: croc/web
+        run: |
+          npm run embed
+          npx playwright test e2e/transfers.spec.ts -g "CLI --letters → Web transfers and verifies multiple files|Web → CLI transfers and verifies multiple files|Web → Web transfers and verifies multiple files"

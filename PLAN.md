@@ -31,15 +31,16 @@ Giữ LICENSE MIT và copyright. Chọn commit/tag upstream đã kiểm thử tr
 
 ## 3. Quyết định kiến trúc
 
-- Hybrid transport, ưu tiên đường trực tiếp khi được bật/có thể thiết lập: WebRTC DataChannel; TURN dự phòng; Croc relay cho phiên Croc tương thích.
+- **Cấu trúc mã nguồn:** giữ nguyên `croc/` làm upstream reference độc lập (MIT); toàn bộ mã nguồn mới nằm trong `crocmesh/` (Go backend và `crocmesh/web` frontend dùng React 19 + Vite + TypeScript + Modern Native CSS/HTML APIs theo `GoogleChrome/modern-web-guidance`, song ngữ Việt / Anh).
+- Hybrid transport, ưu tiên đường trực tiếp khi được bật/có thể thiết lập: WebRTC DataChannel; TURN dự phòng; Croc relay cho phiên Croc tương thích (mô hình Hybrid: cụm self-hosted allowlist + Coturn, cho phép cấu hình public Croc relay khi test M1).
 - MVP fan-out: mỗi người nhận một phiên Croc độc lập, code riêng, trạng thái và giới hạn concurrency riêng. Không sửa relay Croc thành room nhiều người trong milestone đầu.
-- Room signaling mới chỉ bắt đầu khi cần WebRTC; server giữ trạng thái tạm, xác thực quyền tham gia, không nắm khóa nội dung.
+- Room signaling mới chỉ bắt đầu khi cần WebRTC (M2+): server giữ trạng thái tạm, xác thực quyền tham gia, không nắm khóa nội dung; hỗ trợ 1 link phòng dùng chung (kèm Sender duyệt / giới hạn số người) song song với tùy chọn link riêng từng người.
 - Phiên bản giao thức riêng (`crocmesh/1`) cho WebRTC, chunk/resume; giữ wire format Croc legacy nguyên vẹn.
 - Trình duyệt đọc file bằng slice/stream, ghi trực tiếp xuống filesystem/OPFS hoặc worker streaming khả dụng; không tải file lớn nguyên khối vào RAM.
 - Tái sử dụng primitive upstream đã kiểm thử; mọi key schedule, handshake và protocol mới là đặc tả cần review bảo mật, không phải triển khai đã được audit.
 - Bắt đầu single-node, in-memory TTL. Redis tùy chọn khi có nhiều signaling replica; TURN và relay nằm ngoài web process.
 - Không gửi file lên server mặc định; chế độ stored transfer upstream là tùy chọn, có quota/lifetime và chỉ lưu ciphertext.
-- Swarm chỉ sau khi fan-out + resume ổn định, với quyền cấp lại chunk và manifest xác thực, không tự tạo mạng public.
+- Swarm (M4) chỉ sau khi fan-out + resume ổn định: chunk-level swarm trong phòng riêng (người nhận tải và verify hash xong chunk nào chia sẻ ngay chunk đó cả trong lúc tải lẫn sau khi xong 100%, có nút opt-in/tắt rõ ràng), manifest xác thực nguồn, không tự tạo mạng public.
 
 Chi tiết: docs/ARCHITECTURE.md, docs/PROTOCOL.md, docs/DECISIONS.md.
 

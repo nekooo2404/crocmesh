@@ -8,19 +8,21 @@
 - Survey: README.md, web/README.md, go.mod, web/package.json, web/src/protocol/client.ts, engine-related docs, storage.ts, public-relay.ts, cmd/croc-web/main.go.
 - Survey reflects repository content available during architecture discussion. It is not a pinned reproducible checkout or a guarantee of current release behavior.
 
-## Pin record — fill during TASK-001
+## Pin record — filled during TASK-001
 
 | Field | Value |
 |---|---|
-| Fork URL | TBD |
-| Upstream commit SHA | TBD — choose reviewed tag/commit |
-| Release/tag | TBD |
-| Git remote upstream | https://github.com/schollz/croc.git |
-| Go toolchain | read go.mod at pin |
-| Node/npm toolchain | read web/package.json engines/lockfile at pin |
-| Baseline tests | NOT RUN |
-| Last upstream review | TBD |
-| Compatibility policy | legacy 1:1 protocol remains compatible with pinned upstream |
+| Fork / Repo URL | https://github.com/nekooo2404/crocmesh |
+| Layout | `croc/` (read-only upstream reference, vendored) · `crocmesh/` (new CrocMesh Go + Web code) |
+| Repo commit SHA (vendored `croc/`) | `e778613ff6bdaf941c3c49bdffede620d7b31601` (`2026-12-02`) |
+| Upstream module / version | `github.com/schollz/croc/v11` (MIT License, Copyright (c) 2017-2025 Zack) |
+| Upstream source URL | https://github.com/schollz/croc.git |
+| Go toolchain | `croc/go.mod`: `go 1.27.4` · local dev observed: `go1.27.3 windows/amd64` |
+| Node/npm toolchain | `croc/web/package.json`: `^22.22.2 \|\| ^24.15.0 \|\| >=26.0.0` · local dev observed: `Node v24.19.0`, `npm 12.0.2` |
+| Web guidance | `GoogleChrome/modern-web-guidance` installed at `.agents/skills/modern-web-guidance` |
+| Baseline tests | See `TASKS.md` Evidence log |
+| Last upstream review | 2026-12-02 |
+| Compatibility policy | legacy 1:1 protocol remains compatible with pinned `croc/` |
 
 Do not confuse blob SHA (individual file) with commit SHA. Avoid assuming the module version or dependency version from prior survey is applicable to a different pin.
 

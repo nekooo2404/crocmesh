@@ -1,0 +1,328 @@
+@layer reset, tokens, base, components;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    --bg-light: oklch(98% 0.005 240);
+    --bg-dark: oklch(16% 0.015 250);
+    --surface-light: oklch(100% 0 0);
+    --surface-dark: oklch(21% 0.018 250);
+    --text-light: oklch(20% 0.02 250);
+    --text-dark: oklch(93% 0.01 240);
+    --muted-light: oklch(46% 0.02 250);
+    --muted-dark: oklch(72% 0.015 240);
+    --border-light: oklch(88% 0.01 240);
+    --border-dark: oklch(32% 0.02 250);
+    --accent-light: oklch(46% 0.17 160);
+    --accent-dark: oklch(72% 0.16 160);
+    --ok-light: oklch(46% 0.16 150);
+    --ok-dark: oklch(75% 0.15 150);
+    --warn-light: oklch(50% 0.16 35);
+    --warn-dark: oklch(76% 0.14 45);
+
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --ok: light-dark(var(--ok-light), var(--ok-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+
+    accent-color: var(--accent);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-block-size: 100svh;
+  }
+}
+
+@layer components {
+  .shell {
+    max-inline-size: 56rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    border-block-end: 1px solid var(--border);
+    padding-block-end: 1.1rem;
+
+    & h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    & p {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      max-inline-size: 42rem;
+    }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tab,
+  .lang-button,
+  .btn {
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.45rem 0.85rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .tab.active,
+  .btn-primary {
+    border-color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 14%, var(--surface));
+  }
+
+  .btn-danger {
+    border-color: var(--warn);
+    color: var(--warn);
+  }
+
+  .grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+
+    & h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+  }
+
+  .stack {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .row-between {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.35rem;
+
+    & label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    & input[type='text'] {
+      font: inherit;
+      padding: 0.45rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+  }
+
+  .grow {
+    flex: 1 1 16rem;
+  }
+
+  .muted {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .summary {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.925rem;
+  }
+
+  .swarm-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+
+    & input[type='checkbox'] {
+      margin-block-start: 0.2rem;
+    }
+  }
+
+  .peer-list,
+  .cap-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .peer-item {
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    padding: 0.9rem;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .progress {
+    inline-size: 100%;
+    block-size: 0.5rem;
+  }
+
+  .code-chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.825rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.35rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pill {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+
+  .notice {
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--border);
+
+    &.notice-ok {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    &.notice-warn {
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+  }
+
+  .cap-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.925rem;
+  }
+
+  .status {
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    &.ok {
+      color: var(--ok);
+    }
+
+    &.warn {
+      color: var(--warn);
+    }
+  }
+
+  .roadmap {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.925rem;
+    color: var(--muted);
+
+    & li:nth-child(2) {
+      color: var(--text);
+      font-weight: 600;
+    }
+  }
+}
