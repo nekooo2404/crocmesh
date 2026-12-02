@@ -98,4 +98,4 @@ jobs:
         working-directory: croc/web
         run: |
           npm run embed
-          npx playwright test e2e/transfers.spec.ts -g "CLI --letters → Web transfers and verifies multiple files|Web → CLI transfers and verifies multiple files|Web → Web transfers and verifies multiple files"
+          npx playwright test --project=chromium e2e/transfers.spec.ts -g "CLI --letters → Web transfers and verifies multiple files|Web → CLI transfers and verifies multiple files|Web → Web transfers and verifies multiple files"

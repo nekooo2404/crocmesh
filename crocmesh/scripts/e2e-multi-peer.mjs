@@ -105,8 +105,11 @@ async function runSinglePeerTransfer({
 
   const sender = spawn(
     crocBin,
-    [...args, 'send', '--no-local', '--code', code, srcFile],
-    { stdio: ['ignore', 'pipe', 'pipe'] },
+    [...args, 'send', '--no-local', srcFile],
+    {
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, CROC_SECRET: code },
+    },
   );
   activeProcs.add(sender);
   await waitForSenderReady(sender);
@@ -213,8 +216,11 @@ async function main() {
     const cancelledCode = makeUniqueCode('s2pB');
     const cancelledSender = spawn(
       crocBin,
-      [...commonArgs(true), 'send', '--no-local', '--code', cancelledCode, srcFile],
-      { stdio: ['ignore', 'pipe', 'pipe'] },
+      [...commonArgs(true), 'send', '--no-local', srcFile],
+      {
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: { ...process.env, CROC_SECRET: cancelledCode },
+      },
     );
     activeProcs.add(cancelledSender);
     await waitForSenderReady(cancelledSender);
